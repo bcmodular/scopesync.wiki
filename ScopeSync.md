@@ -1,0 +1,1 @@
+Please find full details about ScopeSync here: http://bcmodular.wikispaces.com/ScopeSync
