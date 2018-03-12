@@ -53,3 +53,8 @@ When a new value is detected at any of the Async input pads, the module sends OS
 | Port | Remote Port | In  | UDP Port the remote server is listening on. If left as 0, it will default to 8000 inside the DLL |
 | Snap | Snapshot Counter  | In  | Changing this value will cause a Snaphot to take place, which sends all current values as OSC messages to the remote host. You can change it however you want, e.g. flip-flopping between two values, or just incrementing (or decrementing if that's the way you roll!) |
 | Send | Send Messages  | In  | 0 = Ignore incoming messages, >0 = Listen for incoming messages |
+
+***
+
+## Firewall considerations
+The first time you use the OSC Receiver module, you'll be asked to allow Scope to use the Network. In most cases that's all the configuration that's required. However, depending on what's happening at the remote end, you might need to do some firewall configuration. Faxi Nadu has put together a useful doc outlining some of the steps you might need to take: [Generic Network Setup for OSC Control](http://faxinadu.net/purechords/app/Network%20Setup%20For%20OSC%20Control.pdf)
