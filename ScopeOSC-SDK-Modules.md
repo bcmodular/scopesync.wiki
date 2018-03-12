@@ -1,6 +1,8 @@
 # Intro
 Hosted at [https://github.com/bcmodular/scopeosc](https://github.com/bcmodular/scopeosc), these consist of two DLL modules for Scope SDK that provide [OSC](http://opensoundcontrol.org/introduction-osc) Send and Receive functionality for the Scope System.
 
+***
+
 # OSC Receiver
 [[https://github.com/bcmodular/scopeosc/blob/master/Wiki%20Assets/OSCReceiver.png|alt=OSCReceiver]]
 
@@ -31,6 +33,8 @@ File contents look like this:
 </PROPERTIES>
 ```
 
+***
+
 # OSC Sender
 [[https://github.com/bcmodular/scopeosc/blob/master/Wiki%20Assets/OSCSender.png|alt=OSCSender]]
 
@@ -45,7 +49,7 @@ When a new value is detected at any of the Async input pads, the module sends OS
 | Inst  | Device Instance  | In  | Instance of a particular Device. Somewhat like a MIDI Channel. Should typically be set by a user and stored in Project. 32-bit Integer value |
 | DUID  | Device UID  | In  | Identifies a specific device. Each released device should have a different DUID. ScopeSync is 0. 32-bit Integer value |
 | PmGp | Parameter Group  | In  | Allows multiple modules to be loaded that can each listen to 16 parameters. 0 is reserved for ScopeSync use. 32-bit Integer value |
-| HoO1 - HoO4 | Remote Host Octet 1 - 4  | In | Used to set the Remote IP address to send messages to. Defaults to HoO1 = 127, HoO2 = 0, HoO3 = 0 and HoO1 = 1, i.e. 127.0.0.1 = localhost, which is the local machine |
-| Port | Remote Port | In  | UDP Port the remote server is listening on |
+| HoO1 - HoO4 | Remote Host Octet 1 - 4  | In | Used to set the Remote IP address to send messages to. If all 4 are left as 0, the DLL will default to HoO1 = 127, HoO2 = 0, HoO3 = 0 and HoO1 = 1, i.e. 127.0.0.1 = localhost, which is the local machine |
+| Port | Remote Port | In  | UDP Port the remote server is listening on. If left as 0, it will default to 8000 inside the DLL |
 | Snap | Snapshot Counter  | In  | Changing this value will cause a Snaphot to take place, which sends all current values as OSC messages to the remote host. You can change it however you want, e.g. flip-flopping between two values, or just incrementing (or decrementing if that's the way you roll!) |
 | Send | Send Messages  | In  | 0 = Ignore incoming messages, >0 = Listen for incoming messages |
