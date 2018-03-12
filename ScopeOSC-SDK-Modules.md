@@ -4,7 +4,20 @@ Hosted at [https://github.com/bcmodular/scopeosc](https://github.com/bcmodular/s
 # OSC Receiver
 [[https://github.com/bcmodular/scopeosc/blob/master/Wiki%20Assets/OSCReceiver.png|alt=OSCReceiver]]
 
-Listens for OSC messages with the following address format: /<Device Instance>/<Device UID>/<Parameter Group>/<Parameter Id> with an integer payload. Module Pads defined as follows
+### Description
+Listens for OSC messages with the following address format: /*Device Instance*/*Device UID*/*Parameter Group*/*Parameter Id* with an integer payload. E.g. /1/2/3/4 would be a message targeting the 4th Parameter in Parameter Group 3 of Instance 1 of Device 2.
+
+By default the module listens on UDP port 8000. A user can override this by setting a listener port in C:\Users\xxx\AppData\Roaming\ScopeOSCReceiver\ScopeOSC.settings (or equivalent for different versions of Windows). File is created on first load of OSCReceiver module and will only be re-read at startup, so changing setting will require Scope to be restarted. Only really needs to be changed if a user has another app listening on the same UDP port, or if they have some special firewall configuration that means that 8000 can't be used.
+
+File contents look like this:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PROPERTIES>
+  <VALUE name="localPortNumber" val="8000"/>
+</PROPERTIES>
+```
+### Module Pads
 
 | Short name  | Long Name | In/Out | Notes |
 | ------------- | ------------- | ------------- | ------------- |
